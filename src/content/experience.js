@@ -14,6 +14,7 @@ export const experience = {
         "Develop and maintain WordPress websites and customize WooCommerce stores, integrating PayPal payments, Printful print-on-demand fulfillment, and interactive Mapbox maps.",
         "Built the Sanity CMS integration that fetches and renders managed content on the website.",
         "Integrate third-party services, including Trustpilot reviews and customer feedback forms, to support customer feedback and social proof.",
+        "Use AI tools like Claude Code, ChatGPT, Cursor, and Antigravity in daily development to build features, debug issues, and improve code quality.",
         "Collaborate with the team through Git/GitHub workflows, code reviews, and iterative feature delivery.",
       ],
     },

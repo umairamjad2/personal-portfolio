@@ -9,6 +9,7 @@ export const about = {
     "I'm a Full-Stack Developer at **NxtHatch Technologies**, building modern, scalable, and user-friendly digital experiences. I specialize in responsive web applications with **React.js, Next.js, and TypeScript**, with a strong focus on clean code and performance.",
     "On the backend, I use **Node.js, NestJS, and Express.js** to build secure, efficient REST APIs backed by PostgreSQL, Prisma, and MongoDB.",
     "I also develop **WordPress** websites, customize **WooCommerce** stores, work with Webflow and Framer, and build cross-platform mobile apps with **Flutter**.",
+    "My workflow includes AI tools like **Claude Code, ChatGPT, Cursor, and Antigravity**, which help me build, debug, and improve code faster.",
     "I enjoy solving real-world problems, exploring new technologies, and turning ideas into reliable digital products.",
   ],
   cards: [
@@ -30,7 +31,7 @@ export const about = {
     {
       icon: GitBranch,
       title: "Dev Tools",
-      desc: "Git, GitHub, Postman, Figma, VS Code — end-to-end development workflow.",
+      desc: "Git, GitHub, Postman, Figma, VS Code, Claude Code — end-to-end development workflow.",
     },
   ],
 };

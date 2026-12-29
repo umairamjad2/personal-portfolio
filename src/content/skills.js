@@ -35,8 +35,10 @@ import {
   SiVercel,
   SiSwagger,
   SiJsonwebtokens,
+  SiClaude,
+  SiOpenai,
 } from "react-icons/si";
-import { Code, Database, Coffee, Layout } from "lucide-react";
+import { Code, Database, Coffee, Layout, MousePointer2, Rocket } from "lucide-react";
 
 export const skills = {
   heading: { text: "My", highlight: "Skills" },
@@ -102,6 +104,15 @@ export const skills = {
         { name: "Git / GitHub", icon: SiGithub, color: "text-foreground" },
         { name: "Figma", icon: SiFigma, color: "text-pink-500" },
         { name: "VS Code", icon: Layout, color: "text-blue-500" },
+      ],
+    },
+    {
+      title: "AI Tools",
+      skills: [
+        { name: "Claude Code", icon: SiClaude, color: "text-[#D97757]" },
+        { name: "ChatGPT", icon: SiOpenai, color: "text-foreground" },
+        { name: "Cursor", icon: MousePointer2, color: "text-foreground" },
+        { name: "Antigravity", icon: Rocket, color: "text-blue-500" },
       ],
     },
   ],
