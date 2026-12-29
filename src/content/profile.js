@@ -5,7 +5,7 @@ export const profile = {
   name: "Umair Amjad",
   title: "Full-Stack Web & Mobile Developer",
   intro:
-    "Full-Stack Developer at NxtHatch Technologies, building responsive, high-performance web applications with React, Next.js, TypeScript, and NestJS, plus cross-platform mobile apps with Flutter.",
+    "Full-Stack Developer at NxtHatch Technologies, building fast, responsive web applications with React, Next.js, TypeScript, and NestJS. I also develop WordPress websites, WooCommerce stores, and cross-platform mobile apps with Flutter.",
   languages: ["English", "Urdu (Native)"],
 };
 
