@@ -1,89 +1,80 @@
-import { ArrowUp, Heart } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { SiGithub, SiGmail, SiWhatsapp } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
 import { contact, emailLink, profile, whatsappLink } from "@/content/profile";
 import { site } from "@/content/site";
 
+const contactLinks = [
+  { label: contact.email, href: emailLink, icon: SiGmail, color: "text-[#EA4335]" },
+  { label: contact.whatsapp, href: whatsappLink, icon: SiWhatsapp, color: "text-[#25D366]", external: true },
+  { label: "LinkedIn", href: contact.linkedin, icon: FaLinkedin, color: "text-[#0A66C2]", external: true },
+  { label: "GitHub", href: contact.github, icon: SiGithub, color: "text-foreground", external: true },
+];
+
+const headingClass = "text-base font-semibold text-foreground mb-2";
+const linkClass =
+  "inline-flex items-center gap-3 py-2.5 md:py-1.5 text-[15px] text-foreground/70 hover:text-primary transition-colors duration-300";
+
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
+  const { footer } = site;
 
   return (
-    <footer className="relative mt-8 sm:mt-20 pb-10 px-4 border-t border-border bg-secondary/5 backdrop-blur-sm">
+    <footer className="mt-8 sm:mt-12 px-4 border-t border-border bg-card/40 text-left">
       <div className="container mx-auto max-w-6xl">
-        {/* SVG Gradients for Social Icons */}
-        <svg width="0" height="0" className="absolute">
-          <linearGradient id="footer-github" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#f0f6fc" />
-            <stop offset="100%" stopColor="#6e7681" />
-          </linearGradient>
-          <linearGradient id="footer-linkedin" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#0A66C2" />
-            <stop offset="100%" stopColor="#0077B5" />
-          </linearGradient>
-          <linearGradient id="footer-gmail" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#EA4335" />
-            <stop offset="100%" stopColor="#C5221F" />
-          </linearGradient>
-          <linearGradient id="footer-whatsapp" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#25D366" />
-            <stop offset="100%" stopColor="#128C7E" />
-          </linearGradient>
-        </svg>
+        <div className="grid gap-8 md:gap-12 md:grid-cols-[2fr_1fr_1.4fr] py-10 sm:py-14">
+          {/* Name and message */}
+          <div>
+            <p className="text-2xl font-bold text-foreground">{profile.name}</p>
+            <p className="mt-1 text-base font-medium text-primary">{profile.title}</p>
+            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-foreground/70">{footer.message}</p>
+          </div>
 
-        <div className="flex flex-col items-center gap-8 pt-12">
-          {/* Top Section: Quick Links */}
-          <nav className="flex flex-wrap justify-center gap-x-3 min-[360px]:gap-x-5 sm:gap-x-8 gap-y-1">
-            {site.footerLinks.map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                className="py-3 text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-300"
-              >
-                {item}
-              </a>
-            ))}
+          {/* Section links */}
+          <nav aria-label="Footer">
+            <h2 className={headingClass}>{footer.linksTitle}</h2>
+            <ul className="grid grid-cols-2 md:grid-cols-1">
+              {footer.links.map((item) => (
+                <li key={item}>
+                  <a href={`#${item.toLowerCase()}`} className={linkClass}>
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </nav>
 
-          {/* Middle Section: Social Icons */}
-          <div className="flex items-center gap-5">
-            <a href={contact.github} aria-label="GitHub profile" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-full bg-secondary/50 border border-border hover:border-primary/30 transition-all duration-300 group">
-              <SiGithub size={20} fill="url(#footer-github)" className="group-hover:scale-110 transition-transform" />
-            </a>
-            <a href={contact.linkedin} aria-label="LinkedIn profile" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-full bg-secondary/50 border border-border hover:border-primary/30 transition-all duration-300 group">
-              <FaLinkedin size={20} fill="url(#footer-linkedin)" className="group-hover:scale-110 transition-transform" />
-            </a>
-            <a href={emailLink} aria-label="Send an email" className="p-2.5 rounded-full bg-secondary/50 border border-border hover:border-primary/30 transition-all duration-300 group">
-              <SiGmail size={20} fill="url(#footer-gmail)" className="group-hover:scale-110 transition-transform" />
-            </a>
-            <a href={whatsappLink} aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-full bg-secondary/50 border border-border hover:border-primary/30 transition-all duration-300 group">
-              <SiWhatsapp size={20} fill="url(#footer-whatsapp)" className="group-hover:scale-110 transition-transform" />
-            </a>
+          {/* Contact links */}
+          <div>
+            <h2 className={headingClass}>{footer.contactTitle}</h2>
+            <ul>
+              {contactLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className={linkClass}
+                    {...(link.external && { target: "_blank", rel: "noopener noreferrer" })}
+                  >
+                    <link.icon size={18} className={`shrink-0 ${link.color}`} aria-hidden="true" />
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
+        </div>
 
-          {/* Bottom Section: Info & Back to Top */}
-          <div className="w-full flex flex-col md:flex-row items-center justify-between gap-6 border-t border-border pt-8">
-            <div className="text-center md:text-left space-y-1">
-              <p className="text-sm text-foreground font-semibold">{profile.name}</p>
-              <div className="flex items-center justify-center md:justify-start gap-1 text-[11px] text-muted-foreground">
-                <span>{site.builtWith.before}</span>
-                <Heart size={10} className="text-red-500 animate-pulse" />
-                <span>{site.builtWith.after}</span>
-              </div>
-            </div>
-
-            <p className="text-xs text-muted-foreground order-last md:order-none">
-              &copy; {currentYear} {site.copyright}
-            </p>
-
-            <a
-              href="#hero"
-              className="p-3 rounded-xl bg-primary/10 border border-primary/20 text-primary hover:bg-primary hover:text-white transition-all duration-500 group shadow-lg shadow-primary/10"
-              title="Back to Top"
-              aria-label="Back to top"
-            >
-              <ArrowUp size={20} className="group-hover:-translate-y-1 transition-transform duration-300" />
-            </a>
-          </div>
+        {/* Bottom bar */}
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-border py-4">
+          <p className="text-sm text-foreground/70">
+            &copy; {new Date().getFullYear()} {profile.name}. {footer.copyright}
+          </p>
+          <a
+            href="#hero"
+            className="group inline-flex items-center gap-2 py-2.5 text-sm font-medium text-foreground/70 hover:text-primary transition-colors duration-300"
+          >
+            {footer.backToTop}
+            <ArrowUp size={16} className="group-hover:-translate-y-0.5 transition-transform duration-300" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </footer>
