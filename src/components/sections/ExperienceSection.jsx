@@ -1,43 +1,7 @@
-import React, { useState } from "react";
 import { HiCalendar, HiMapPin } from "react-icons/hi2";
-import { ChevronDown, ChevronUp, Briefcase } from "lucide-react";
-
-const experiences = [
-  {
-    role: "Full-Stack Developer",
-    company: "NxtHatch Technologies",
-    period: "August 2026 – Present",
-    location: "Karachi, Pakistan – On-site (Full-time)",
-    points: [
-      "Build and maintain responsive web applications using React.js, Next.js, TypeScript, and modern frontend practices.",
-      "Develop and integrate full-stack features, working with REST APIs, backend services, databases, and third-party integrations.",
-      "Build backend services and REST APIs with NestJS and TypeScript, using a modular architecture, request validation, and authentication.",
-      "Built the frontend integration with Sanity CMS, connecting the website to Sanity to fetch and render managed content, and work with WordPress to maintain content-driven website experiences.",
-      "Integrate feedback forms and Trustpilot review functionality into websites to support customer feedback and social proof.",
-      "Implement production-ready UI from Figma designs, focusing on responsive layouts, reusable components, accessibility, and consistent styling.",
-      "Collaborate with the development team through Git/GitHub workflows, code reviews, debugging, and iterative feature delivery.",
-    ],
-  },
-  {
-    role: "Frontend Developer",
-    company: "SYHO",
-    period: "December 2025 – July 2026",
-    location: "Pakistan – Remote (Full-time)",
-    points: [
-      "Developed and maintained cross-platform chat applications using React (web) and Flutter (mobile), ensuring smooth and responsive user experiences.",
-      "Integrated and managed REST APIs for handling user authentication, real-time messaging, and data synchronization between frontend and backend systems.",
-      "Implemented real-time chat features, including message delivery, user presence, and push notifications.",
-      "Handled API state management, error handling, and data caching to improve performance and reliability.",
-      "Collaborated with backend teams to design and optimize API endpoints for scalability and efficiency.",
-      "Improved UI/UX by building clean, modern, and user-friendly interfaces across platforms.",
-    ],
-  },
-
-];
+import { experience } from "@/content/experience";
 
 const ExperienceCard = ({ exp, index }) => {
-  const [expanded, setExpanded] = useState(true);
-
   return (
     <div
       className="relative group"
@@ -63,7 +27,7 @@ const ExperienceCard = ({ exp, index }) => {
 
         {/* Header Row */}
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
-          <div className="space-y-1">
+          <div className="space-y-1 text-left">
             <h3 className="text-lg sm:text-xl font-bold text-primary">{exp.role}</h3>
             <p className="text-base font-semibold text-foreground">{exp.company}</p>
           </div>
@@ -105,7 +69,8 @@ const ExperienceSection = () => {
 
         {/* Section Title */}
         <h2 className="text-3xl sm:text-4xl font-bold mb-16 text-center">
-          My <span className="text-primary italic">Experience</span>
+          {experience.heading.text}{" "}
+          <span className="text-primary italic">{experience.heading.highlight}</span>
         </h2>
 
         {/* Timeline */}
@@ -114,7 +79,7 @@ const ExperienceSection = () => {
           <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-primary/25 rounded-full" />
 
           <div className="space-y-10 pl-6">
-            {experiences.map((exp, i) => (
+            {experience.jobs.map((exp, i) => (
               <ExperienceCard key={i} exp={exp} index={i} />
             ))}
           </div>

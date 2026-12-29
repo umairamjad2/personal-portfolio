@@ -1,7 +1,7 @@
 import { SiGithub, SiGmail, SiWhatsapp } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
-import React from "react";
-import profileImage from "../assets/image.png";
+import { contact, emailLink, profile, whatsappLink } from "@/content/profile";
+import profileImage from "@/assets/profile.webp";
 
 const HeroSection = () => {
   return (
@@ -18,7 +18,7 @@ const HeroSection = () => {
             <div className="relative w-32 h-32 sm:w-40 sm:h-40 rounded-full border-4 border-primary/20 p-1 bg-background/50 backdrop-blur-sm shadow-[0_0_20px_rgba(139,92,246,0.2)]">
               <img
                 src={profileImage}
-                alt="Umair Amjad"
+                alt={profile.name}
                 className="w-full h-full object-cover rounded-full"
               />
               <div className="absolute inset-0 rounded-full ring-2 ring-primary/40 ring-offset-2 ring-offset-transparent shadow-[0_0_30px_rgba(139,92,246,0.4)]" />
@@ -29,48 +29,52 @@ const HeroSection = () => {
           <div className="flex-1 text-left space-y-1.5 sm:space-y-2">
             <div className="space-y-0.5">
               <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-                Umair Amjad
+                {profile.name}
               </h1>
               <h2 className="text-xl sm:text-2xl font-bold text-primary">
-                Full-Stack & Mobile Developer
+                {profile.title}
               </h2>
             </div>
 
             <p className="text-sm sm:text-base text-muted-foreground/80 max-w-xl leading-snug">
-              Full-Stack Developer at NxtHatch Technologies, building responsive, high-performance web applications with React, Next.js, TypeScript, and NestJS, plus cross-platform mobile apps with Flutter.
+              {profile.intro}
             </p>
 
             {/* Languages */}
             <div className="flex flex-wrap items-center justify-start gap-2 text-xs">
               <span className="text-muted-foreground font-medium mr-1">Languages:</span>
-              <span className="px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-medium">
-                English
-              </span>
-              <span className="px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-medium">
-                Urdu (Native)
-              </span>
+              {profile.languages.map((language) => (
+                <span
+                  key={language}
+                  className="px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-medium"
+                >
+                  {language}
+                </span>
+              ))}
             </div>
 
             {/* Contact Chips */}
             <div className="flex flex-wrap justify-start gap-3 pt-2">
               <a
-                href="mailto:umairamjad970@gmail.com"
+                href={emailLink}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/50 border border-border hover:bg-primary/10 hover:border-primary transition-all duration-300 text-xs font-medium group"
               >
                 <SiGmail size={14} className="text-[#EA4335] group-hover:scale-110 transition-transform" />
-                <span>umairamjad970@gmail.com</span>
+                <span>{contact.email}</span>
               </a>
 
               <a
-                href="tel:+923473249678"
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/50 border border-border hover:bg-primary/10 hover:border-primary transition-all duration-300 text-xs font-medium group"
               >
                 <SiWhatsapp size={14} className="text-[#25D366] group-hover:scale-110 transition-transform" />
-                <span>+92 347 3249678</span>
+                <span>{contact.whatsapp}</span>
               </a>
 
               <a
-                href="https://github.com/umairamjad2"
+                href={contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/50 border border-border hover:bg-primary/10 hover:border-primary transition-all duration-300 text-xs font-medium group"
@@ -80,7 +84,7 @@ const HeroSection = () => {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/umair-amjad-44ab15277/"
+                href={contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/50 border border-border hover:bg-primary/10 hover:border-primary transition-all duration-300 text-xs font-medium group"

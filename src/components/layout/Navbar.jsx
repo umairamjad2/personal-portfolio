@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { cn } from "../lib/utils";
-import ThemeToggle from "./ThemeToggle";
+import { site } from "@/content/site";
+import { cn } from "@/lib/utils";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -28,7 +29,7 @@ const Navbar = () => {
           href="#hero"
         >
           <span className="relative z-10 text-glow text-foreground">
-            Portfolio
+            {site.brand}
           </span>
         </a>
 

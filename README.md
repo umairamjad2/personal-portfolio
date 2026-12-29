@@ -17,4 +17,30 @@ A modern **personal portfolio web application** built using **React** and **Vite
 * Vite
 * JavaScript 
 * HTML5
-* Tailwind CS
+* Tailwind CSS
+
+
+## 📁 Project Structure
+
+```
+public/
+  Projects/        Project screenshots
+src/
+  assets/          Images imported by components
+  components/
+    layout/        Navbar and Footer
+    sections/      Page sections: Hero, About, Skills, Projects, Experience
+    ui/            Small reusable pieces: ThemeToggle, RichText
+  content/         All site text and links (edit these to update the site)
+  lib/             Helper functions
+  pages/           Full pages, built from sections
+```
+
+Imports use `@/` for `src/`, for example `@/content/profile`.
+
+## ▶️ Running Locally
+
+```bash
+npm install
+npm run dev
+```
