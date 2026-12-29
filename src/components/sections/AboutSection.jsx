@@ -12,7 +12,7 @@ const AboutSection = () => {
       <div className="container mx-auto max-w-6xl relative z-10">
 
         {/* Section Title */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold">
             {about.heading.text}{" "}
             <span className="text-primary italic">{about.heading.highlight}</span>
@@ -21,15 +21,15 @@ const AboutSection = () => {
         </div>
 
         {/* Main Row */}
-        <div className="max-w-3xl mx-auto mb-20 text-center">
-          <div className="space-y-2 mb-8">
+        <div className="max-w-3xl mx-auto mb-12 sm:mb-20 text-center">
+          <div className="space-y-2 mb-6 sm:mb-8">
             <p className="text-primary text-sm font-semibold uppercase tracking-widest">{about.label}</p>
             <h3 className="text-2xl sm:text-3xl font-bold text-foreground leading-tight">
               {profile.title}
             </h3>
           </div>
 
-          <div className="space-y-5 text-sm sm:text-base text-muted-foreground leading-relaxed">
+          <div className="space-y-4 sm:space-y-5 text-left sm:text-center text-[15px] sm:text-base text-muted-foreground leading-relaxed">
             {about.paragraphs.map((text, i) => (
               <p key={i}>
                 <RichText text={text} />
@@ -54,17 +54,17 @@ const AboutSection = () => {
         </div>
 
         {/* Expertise Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {about.cards.map((card, i) => (
             <div
               key={i}
-              className="group p-6 rounded-2xl bg-card border border-border shadow-sm hover:border-primary/40 hover:bg-card transition-all duration-300 hover:-translate-y-1"
+              className="group p-5 sm:p-6 text-left rounded-2xl bg-card border border-border shadow-sm hover:border-primary/40 hover:bg-card transition-all duration-300 hover:-translate-y-1"
             >
               <div className="p-3 rounded-xl bg-primary/10 group-hover:bg-primary/20 w-fit mb-4 transition-colors duration-300">
                 <card.icon className="h-5 w-5 text-primary" />
               </div>
-              <h4 className="font-bold text-sm sm:text-base mb-2">{card.title}</h4>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{card.desc}</p>
+              <h4 className="font-bold text-base mb-2">{card.title}</h4>
+              <p className="text-sm text-muted-foreground leading-relaxed">{card.desc}</p>
             </div>
           ))}
         </div>

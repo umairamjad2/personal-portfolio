@@ -8,7 +8,7 @@ const ExperienceCard = ({ exp, index }) => {
       style={{ animationDelay: `${index * 150}ms` }}
     >
       {/* Timeline dot */}
-      <div className="absolute -left-[25px] top-7 w-4 h-4 rounded-full bg-primary border-2 border-background shadow-[0_0_10px_rgba(139,92,246,0.6)] z-10" />
+      <div className="absolute -left-[23px] sm:-left-[31px] top-7 w-4 h-4 rounded-full bg-primary border-2 border-background shadow-[0_0_10px_rgba(139,92,246,0.6)] z-10" />
 
       {/* Professional SVG Gradient Definitions */}
       <svg width="0" height="0" className="absolute">
@@ -23,7 +23,7 @@ const ExperienceCard = ({ exp, index }) => {
       </svg>
 
       {/* Card */}
-      <div className="ml-4 p-5 sm:p-6 rounded-2xl bg-card border border-border shadow-sm hover:border-primary/30 hover:bg-card transition-all duration-300 group-hover:shadow-md">
+      <div className="ml-1.5 sm:ml-4 p-4 sm:p-6 rounded-2xl bg-card border border-border shadow-sm hover:border-primary/30 hover:bg-card transition-all duration-300 group-hover:shadow-md">
 
         {/* Header Row */}
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
@@ -68,7 +68,7 @@ const ExperienceSection = () => {
       <div className="container mx-auto max-w-4xl">
 
         {/* Section Title */}
-        <h2 className="text-3xl sm:text-4xl font-bold mb-16 text-center">
+        <h2 className="text-3xl sm:text-4xl font-bold mb-10 sm:mb-16 text-center">
           {experience.heading.text}{" "}
           <span className="text-primary italic">{experience.heading.highlight}</span>
         </h2>
@@ -78,7 +78,7 @@ const ExperienceSection = () => {
           {/* Vertical line */}
           <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-primary/25 rounded-full" />
 
-          <div className="space-y-10 pl-6">
+          <div className="space-y-6 sm:space-y-10 pl-4 sm:pl-6">
             {experience.jobs.map((exp, i) => (
               <ExperienceCard key={i} exp={exp} index={i} />
             ))}

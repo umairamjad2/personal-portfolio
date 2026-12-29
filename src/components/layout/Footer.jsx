@@ -8,7 +8,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-20 pb-10 px-4 border-t border-border bg-secondary/5 backdrop-blur-sm">
+    <footer className="relative mt-8 sm:mt-20 pb-10 px-4 border-t border-border bg-secondary/5 backdrop-blur-sm">
       <div className="container mx-auto max-w-6xl">
         {/* SVG Gradients for Social Icons */}
         <svg width="0" height="0" className="absolute">
@@ -32,12 +32,12 @@ const Footer = () => {
 
         <div className="flex flex-col items-center gap-8 pt-12">
           {/* Top Section: Quick Links */}
-          <nav className="flex flex-wrap justify-center gap-x-8 gap-y-4">
+          <nav className="flex flex-wrap justify-center gap-x-3 min-[360px]:gap-x-5 sm:gap-x-8 gap-y-1">
             {site.footerLinks.map((item) => (
               <a
                 key={item}
                 href={`#${item.toLowerCase()}`}
-                className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-300"
+                className="py-3 text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-300"
               >
                 {item}
               </a>

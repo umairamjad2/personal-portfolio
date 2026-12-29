@@ -7,7 +7,7 @@ const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative flex items-center justify-center px-4 sm:px-6 pt-32 pb-12 sm:pb-16 border-b border-border"
+      className="relative flex items-center justify-center px-4 sm:px-6 pt-24 sm:pt-32 pb-12 sm:pb-16 border-b border-border"
     >
       <div className="container max-w-5xl mx-auto z-10">
         <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
@@ -26,7 +26,7 @@ const HeroSection = () => {
           </div>
 
           {/* Details Section */}
-          <div className="flex-1 text-left space-y-1.5 sm:space-y-2">
+          <div className="flex-1 text-center md:text-left space-y-3 md:space-y-2">
             <div className="space-y-0.5">
               <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
                 {profile.name}
@@ -36,12 +36,12 @@ const HeroSection = () => {
               </h2>
             </div>
 
-            <p className="text-sm sm:text-base text-muted-foreground/80 max-w-xl leading-snug">
+            <p className="text-sm sm:text-base text-muted-foreground/80 max-w-xl mx-auto md:mx-0 leading-relaxed md:leading-snug">
               {profile.intro}
             </p>
 
             {/* Languages */}
-            <div className="flex flex-wrap items-center justify-start gap-2 text-xs">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs">
               <span className="text-muted-foreground font-medium mr-1">Languages:</span>
               {profile.languages.map((language) => (
                 <span
@@ -54,10 +54,10 @@ const HeroSection = () => {
             </div>
 
             {/* Contact Chips */}
-            <div className="flex flex-wrap justify-start gap-3 pt-2">
+            <div className="flex flex-wrap justify-center md:justify-start gap-2.5 sm:gap-3 pt-2">
               <a
                 href={emailLink}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/50 border border-border hover:bg-primary/10 hover:border-primary transition-all duration-300 text-xs font-medium group"
+                className="flex items-center gap-1.5 px-3.5 md:px-3 py-3 md:py-1.5 rounded-full bg-secondary/50 border border-border hover:bg-primary/10 hover:border-primary transition-all duration-300 text-xs font-medium group"
               >
                 <SiGmail size={14} className="text-[#EA4335] group-hover:scale-110 transition-transform" />
                 <span>{contact.email}</span>
@@ -67,7 +67,7 @@ const HeroSection = () => {
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/50 border border-border hover:bg-primary/10 hover:border-primary transition-all duration-300 text-xs font-medium group"
+                className="flex items-center gap-1.5 px-3.5 md:px-3 py-3 md:py-1.5 rounded-full bg-secondary/50 border border-border hover:bg-primary/10 hover:border-primary transition-all duration-300 text-xs font-medium group"
               >
                 <SiWhatsapp size={14} className="text-[#25D366] group-hover:scale-110 transition-transform" />
                 <span>{contact.whatsapp}</span>
@@ -77,7 +77,7 @@ const HeroSection = () => {
                 href={contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/50 border border-border hover:bg-primary/10 hover:border-primary transition-all duration-300 text-xs font-medium group"
+                className="flex items-center gap-1.5 px-3.5 md:px-3 py-3 md:py-1.5 rounded-full bg-secondary/50 border border-border hover:bg-primary/10 hover:border-primary transition-all duration-300 text-xs font-medium group"
               >
                 <SiGithub size={14} className="text-foreground group-hover:scale-110 transition-transform" />
                 <span>GitHub</span>
@@ -87,7 +87,7 @@ const HeroSection = () => {
                 href={contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/50 border border-border hover:bg-primary/10 hover:border-primary transition-all duration-300 text-xs font-medium group"
+                className="flex items-center gap-1.5 px-3.5 md:px-3 py-3 md:py-1.5 rounded-full bg-secondary/50 border border-border hover:bg-primary/10 hover:border-primary transition-all duration-300 text-xs font-medium group"
               >
                 <FaLinkedin size={14} className="text-[#0A66C2] group-hover:scale-110 transition-transform" />
                 <span>LinkedIn</span>

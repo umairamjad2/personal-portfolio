@@ -115,9 +115,11 @@
 } */
  @utility container {
        margin-inline: auto;
-       padding-inline: 2rem;
+       /* On phones the section already adds side padding */
+       padding-inline: 0;
 
        @media (min-width: 640px) {
+             padding-inline: 2rem;
              max-width: 640px;
        }
 
